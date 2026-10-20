@@ -1,0 +1,42 @@
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+
+# Build output
+[Bb]uild/
+[Bb]uilds/
+
+# Unity user-specific settings
+UserSettings/
+
+# Memory captures and recordings
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# IDE/editor generated folders
+.vs/
+.vscode/
+.idea/
+
+# Generated C# project files
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Crash reports
+sysinfo.txt
