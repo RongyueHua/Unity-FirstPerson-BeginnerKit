@@ -1087,9 +1087,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractable
   dialogueManager: {fileID: 337203427}
-  knotName: start
+  knotName: friendly_reply
   dialogueLookTarget: {fileID: 1966681098}
   interactionPromptPoint: {fileID: 1042358468}
+  conditions:
+  - variableName: hasKey
+    kind: 0
+    expectedBoolValue: 1
+    comparison: 0
+    targetNumber: 0
+  - variableName: relationship
+    kind: 1
+    expectedBoolValue: 1
+    comparison: 3
+    targetNumber: 0
+  onFailMode: 1
+  fallbackKnotName: not_friendly_reply
 --- !u!65 &650726382
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1337,7 +1350,7 @@ GameObject:
   - component: {fileID: 930012158}
   - component: {fileID: 930012157}
   m_Layer: 0
-  m_Name: 'BoolTrigger '
+  m_Name: 'DoorBoolTrigger '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1356,14 +1369,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
   dialogueManager: {fileID: 337203427}
-  knotName: 
+  knotName: door_unlocked
   dialogueLookTarget: {fileID: 1966681098}
-  logicType: 3
+  logicType: 2
   triggerMode: 1
   repeatable: 1
   triggerID: Door_Branch
   inkConditionVariable: hasKey
-  expectedBoolValue: 0
+  expectedBoolValue: 1
   trueKnotName: door_unlocked
   falseKnotName: door_locked
   numberComparison: 0

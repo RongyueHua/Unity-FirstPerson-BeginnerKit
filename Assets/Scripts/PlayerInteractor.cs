@@ -54,7 +54,7 @@ public class PlayerInteractor : MonoBehaviour
             NPCInteractable npc =
                 hit.collider.GetComponentInParent<NPCInteractable>();
 
-            if (npc != null)
+            if (npc != null && npc.CanShowPrompt())
             {
                 SetCurrentNPC(npc);
                 return;

@@ -50,17 +50,7 @@ public class DialogueTrigger : MonoBehaviour
     public string trueKnotName;
     public string falseKnotName;
 
-    public enum NumberComparison
-    {
-        Equal,
-        NotEqual,
-        Greater,
-        GreaterOrEqual,
-        Less,
-        LessOrEqual
-    }
-
-    public NumberComparison numberComparison;
+    public InkCondition.NumberComparison numberComparison;
     public float targetNumber;
 
 
@@ -107,16 +97,13 @@ public class DialogueTrigger : MonoBehaviour
 
         if (logicType == DialogueLogicType.BoolBranch)
         {
-            object value =
-                dialogueManager.GetVariable(inkConditionVariable);
-
-            if (!(value is bool boolValue))
+            if (!InkCondition.TryReadBool(
+                dialogueManager,
+                inkConditionVariable,
+                out bool boolValue,
+                true
+            ))
             {
-                Debug.LogWarning(
-                    "Ink Branch 变量不是 bool: " +
-                    inkConditionVariable
-                );
-
                 return;
             }
 
@@ -152,20 +139,13 @@ public class DialogueTrigger : MonoBehaviour
 
         if (logicType == DialogueLogicType.BoolCondition)
         {
-            object value =
-                dialogueManager.GetVariable(inkConditionVariable);
+            InkCondition condition = CreateBoolCondition();
 
-            if (!(value is bool boolValue))
-            {
-                Debug.LogWarning(
-                    "Ink 条件变量不是 bool: " +
-                    inkConditionVariable
-                );
-
-                return;
-            }
-
-            if (boolValue != expectedBoolValue)
+            if (!condition.TryEvaluate(
+                dialogueManager,
+                out bool passed,
+                true
+            ) || !passed)
             {
                 return;
             }
@@ -177,65 +157,13 @@ public class DialogueTrigger : MonoBehaviour
 
         if (logicType == DialogueLogicType.NumberCondition)
         {
-            object value =
-                dialogueManager.GetVariable(inkConditionVariable);
+            InkCondition condition = CreateNumberCondition();
 
-            float numberValue;
-
-            if (value is int intValue)
-            {
-                numberValue = intValue;
-            }
-            else if (value is float floatValue)
-            {
-                numberValue = floatValue;
-            }
-            else
-            {
-                Debug.LogWarning(
-                    "Ink 条件变量不是数字: " +
-                    inkConditionVariable
-                );
-
-                return;
-            }
-
-            bool conditionPassed = false;
-
-            switch (numberComparison)
-            {
-                case NumberComparison.Equal:
-                    conditionPassed =
-                        numberValue == targetNumber;
-                    break;
-
-                case NumberComparison.NotEqual:
-                    conditionPassed =
-                        numberValue != targetNumber;
-                    break;
-
-                case NumberComparison.Greater:
-                    conditionPassed =
-                        numberValue > targetNumber;
-                    break;
-
-                case NumberComparison.GreaterOrEqual:
-                    conditionPassed =
-                        numberValue >= targetNumber;
-                    break;
-
-                case NumberComparison.Less:
-                    conditionPassed =
-                        numberValue < targetNumber;
-                    break;
-
-                case NumberComparison.LessOrEqual:
-                    conditionPassed =
-                        numberValue <= targetNumber;
-                    break;
-            }
-
-            if (!conditionPassed)
+            if (!condition.TryEvaluate(
+                dialogueManager,
+                out bool passed,
+                true
+            ) || !passed)
             {
                 return;
             }
@@ -247,65 +175,16 @@ public class DialogueTrigger : MonoBehaviour
 
         if (logicType == DialogueLogicType.NumberBranch)
         {
-            object value =
-                dialogueManager.GetVariable(inkConditionVariable);
+            InkCondition condition = CreateNumberCondition();
 
-            float numberValue;
-
-            if (value is int intValue)
+            if (!condition.TryEvaluate(
+                dialogueManager,
+                out bool conditionPassed,
+                true
+            ))
             {
-                numberValue = intValue;
-            }
-            else if (value is float floatValue)
-            {
-                numberValue = floatValue;
-            }
-            else
-            {
-                Debug.LogWarning(
-                    "Ink Branch 变量不是数字: " +
-                    inkConditionVariable
-                );
-
                 return;
             }
-
-
-            bool conditionPassed = false;
-
-            switch (numberComparison)
-            {
-                case NumberComparison.Equal:
-                    conditionPassed =
-                        numberValue == targetNumber;
-                    break;
-
-                case NumberComparison.NotEqual:
-                    conditionPassed =
-                        numberValue != targetNumber;
-                    break;
-
-                case NumberComparison.Greater:
-                    conditionPassed =
-                        numberValue > targetNumber;
-                    break;
-
-                case NumberComparison.GreaterOrEqual:
-                    conditionPassed =
-                        numberValue >= targetNumber;
-                    break;
-
-                case NumberComparison.Less:
-                    conditionPassed =
-                        numberValue < targetNumber;
-                    break;
-
-                case NumberComparison.LessOrEqual:
-                    conditionPassed =
-                        numberValue <= targetNumber;
-                    break;
-            }
-
 
             string selectedKnot;
 
@@ -348,7 +227,24 @@ public class DialogueTrigger : MonoBehaviour
         );
     }
 
+    private InkCondition CreateBoolCondition()
+    {
+        return new InkCondition
+        {
+            variableName = inkConditionVariable,
+            kind = InkCondition.Kind.Bool,
+            expectedBoolValue = expectedBoolValue
+        };
+    }
 
-
-
+    private InkCondition CreateNumberCondition()
+    {
+        return new InkCondition
+        {
+            variableName = inkConditionVariable,
+            kind = InkCondition.Kind.Number,
+            comparison = numberComparison,
+            targetNumber = targetNumber
+        };
+    }
 }
