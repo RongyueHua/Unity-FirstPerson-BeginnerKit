@@ -1841,7 +1841,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueTrigger
   dialogueManager: {fileID: 337203427}
   knotName: get_key
-  dialogueLookTarget: {fileID: 1966681098}
+  dialogueLookTarget: {fileID: 0}
   logicType: 0
   triggerMode: 0
   repeatable: 1
